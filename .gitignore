@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.dist-*/
+
+# Local configuration and generated files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
+100bcards-save-*.json
+100bcards-save-*.txt
+photos_pack/vision_raw.json
+photos_pack/compress_errors.json
+scripts/apple_vision_rate

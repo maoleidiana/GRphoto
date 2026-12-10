@@ -1,0 +1,496 @@
+/* ============================================================
+   Photography Mode Styles (Scheme A)
+   - Landscape photos: Original 100bcards upper-frame + paper archive
+   - Portrait photos: Full-Art edge-to-edge foil card + frosted HUD
+                      + smooth slide-up archival details drawer
+   ============================================================ */
+
+/* Landscape photo frame tuned from 49cqi -> 58cqi (~3:2 Ricoh GR fit) */
+.card.photo-landscape .portrait {
+  flex: 0 0 calc(58 * var(--archive-cqi, 1cqi));
+  background: #141318;
+  cursor: zoom-in;
+}
+
+.card.photo-card .portrait img.photo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  image-rendering: auto;
+}
+
+.photo-zoom-chip {
+  position: absolute;
+  right: calc(3 * var(--archive-cqi, 1cqi));
+  bottom: calc(2.8 * var(--archive-cqi, 1cqi));
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(12, 11, 16, 0.62);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(9px, calc(2.9 * var(--archive-cqi, 1cqi)), 11px);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+/* ---- Scheme A: Portrait Full-Art Foil Card ---- */
+.card.photo-portrait .card-inner {
+  background: #111015;
+}
+
+.card.photo-portrait .card-inner:before {
+  /* Keep subtle emboss highlight without muddying the photograph */
+  opacity: 0.22;
+}
+
+.card.photo-portrait .portrait {
+  position: absolute;
+  inset: 0;
+  flex: none;
+  margin: 0;
+  border-radius: inherit;
+  box-shadow: none;
+  z-index: 1;
+  background: #111015;
+  cursor: zoom-in;
+}
+
+.card.photo-portrait .portrait:after {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0) 22%,
+    rgba(0, 0, 0, 0) 56%,
+    rgba(10, 9, 14, 0.72) 82%,
+    rgba(10, 9, 14, 0.92) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.card.photo-portrait .portrait-meta {
+  top: calc(3.8 * var(--archive-cqi, 1cqi));
+  bottom: auto;
+  left: calc(4.2 * var(--archive-cqi, 1cqi));
+  right: calc(4.2 * var(--archive-cqi, 1cqi));
+  z-index: 4;
+}
+
+.card.photo-portrait .photo-fullart-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+  padding: calc(4 * var(--archive-cqi, 1cqi)) calc(4.8 * var(--archive-cqi, 1cqi)) calc(4.5 * var(--archive-cqi, 1cqi));
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: calc(1.8 * var(--archive-cqi, 1cqi));
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.card.photo-portrait.show-record .photo-fullart-hud {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.photo-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.photo-hud-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.photo-hud-title {
+  margin: 0;
+  font-size: clamp(16px, calc(6.4 * var(--archive-cqi, 1cqi)), 24px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-hud-score {
+  flex: none;
+  font-size: clamp(16px, calc(6.2 * var(--archive-cqi, 1cqi)), 22px);
+  font-weight: 850;
+  color: #f4d68c;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-hud-exif {
+  font-size: clamp(10px, calc(3.2 * var(--archive-cqi, 1cqi)), 12.5px);
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-hud-note {
+  margin: 0;
+  font-size: clamp(10.5px, calc(3.3 * var(--archive-cqi, 1cqi)), 12.5px);
+  line-height: 1.4;
+  color: rgba(255, 248, 232, 0.92);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.photo-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: calc(1 * var(--archive-cqi, 1cqi));
+}
+
+.photo-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  font-size: clamp(10px, calc(3.2 * var(--archive-cqi, 1cqi)), 12px);
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.photo-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Slide-up paper archive drawer on Portrait Full-Art cards */
+.card.photo-portrait .record {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 10%;
+  z-index: 8;
+  margin: calc(3.4 * var(--archive-cqi, 1cqi));
+  transform: translateY(112%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  overflow-y: auto;
+}
+
+.card.photo-portrait.show-record .record {
+  transform: translateY(0);
+  opacity: 0.97;
+  pointer-events: auto;
+}
+
+.photo-record-close {
+  align-self: flex-end;
+  margin-bottom: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(34, 28, 24, 0.1);
+  border: 1px solid rgba(34, 28, 24, 0.18);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---- Binder Thumbnails (Landscape & Portrait without cropping heads) ---- */
+.binder-card .thumb.photo-thumb {
+  position: relative;
+  overflow: hidden;
+  background: #17161c;
+}
+
+.binder-card .thumb.photo-thumb img.binder-photo-bg {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(10px) brightness(0.55) saturate(1.1);
+  pointer-events: none;
+}
+
+.binder-card .thumb.photo-thumb img.binder-photo-fg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.binder-card .thumb.photo-thumb.is-portrait img.binder-photo-fg {
+  object-fit: contain;
+  padding: 4px 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+/* ---- Topbar & Result Bar Photo Controls ---- */
+.photo-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 86, 56, 0.25);
+  background: rgba(255, 253, 246, 0.9);
+  color: var(--ink, #231f1d);
+  font-size: 12px;
+  font-weight: 750;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.photo-tool-btn:hover {
+  background: #ffffff;
+}
+
+.result-grade-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(110, 86, 56, 0.26);
+  background: rgba(255, 252, 244, 0.92);
+  color: #3a2d21;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* ---- Fullscreen High-Res Photo Lightbox ---- */
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(10, 10, 14, 0.92);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 14px;
+}
+
+.photo-lightbox[hidden] {
+  display: none;
+}
+
+.photo-lb-img {
+  max-width: 94vw;
+  max-height: 82dvh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.photo-lb-caption {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  text-align: center;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+.photo-lb-close {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---- Photo Manager & Quick Grader inside Original <dialog> ---- */
+.pm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pm-stat-box {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(124, 98, 68, 0.08);
+  text-align: center;
+}
+
+.pm-stat-box b {
+  display: block;
+  font-size: 16px;
+}
+
+.pm-stat-box span {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.pm-tier-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+.pm-tier-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(110, 86, 56, 0.25);
+  background: rgba(255, 253, 248, 0.9);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pm-tier-btn.active {
+  background: #2c233c;
+  color: #fff;
+  border-color: #2c233c;
+}
+
+.pm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.pm-field label {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+.pm-field input,
+.pm-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(110, 86, 56, 0.28);
+  background: #fffdf8;
+  font: inherit;
+  font-size: 13px;
+}
+
+.pm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 46dvh;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.pm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(124, 98, 68, 0.06);
+}
+
+.pm-row img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+  background: #1a1820;
+}
+
+.pm-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pm-row-title {
+  font-size: 13px;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-row-sub {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.pm-mini-grades {
+  display: flex;
+  gap: 3px;
+}
+
+.pm-mini-grades button {
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(110, 86, 56, 0.25);
+  background: #fffdf8;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pm-mini-grades button.on {
+  background: #8f2428;
+  color: #fff;
+  border-color: #8f2428;
+}
+
+.pm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pm-btn {
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(110, 86, 56, 0.25);
+  background: #fffdf8;
+  font-size: 12.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.pm-btn.primary {
+  background: #2c233c;
+  color: #fff;
+  border-color: transparent;
+}
